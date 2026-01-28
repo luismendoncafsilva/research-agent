@@ -1,0 +1,21 @@
+Title: Attention Is All You Need - Transformer Architecture
+
+The Transformer is a novel neural network architecture introduced in 2017 that relies entirely on attention mechanisms, dispensing with recurrence and convolutions entirely. The model achieves state-of-the-art results on machine translation tasks while being more parallelizable and requiring significantly less time to train.
+
+The architecture consists of an encoder and decoder, each composed of multiple identical layers. The encoder maps an input sequence to a sequence of continuous representations. The decoder then generates an output sequence one element at a time, using the encoder's output and previously generated outputs.
+
+Key innovations include:
+- Multi-head self-attention mechanisms that allow the model to jointly attend to information from different representation subspaces
+- Positional encodings to inject sequence order information since the architecture has no inherent notion of position
+- Residual connections around each sub-layer followed by layer normalization
+- Position-wise feed-forward networks applied identically to each position
+
+The attention mechanism computes a weighted sum of values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key. Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. This capability is crucial for capturing various types of dependencies in the input.
+
+The scaled dot-product attention formula is: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V, where Q are queries, K are keys, V are values, and d_k is the dimension of keys. This scaling factor prevents the dot products from growing too large in magnitude.
+
+Applications of Transformers have expanded far beyond machine translation, now powering large language models like GPT, BERT, T5, and their successors. The architecture's ability to capture long-range dependencies efficiently and parallelize computation across sequence positions has made it the foundation of modern natural language processing.
+
+Performance improvements over previous architectures include better handling of long-range dependencies compared to RNNs, massive parallelization advantages during training, and superior results on tasks requiring understanding of global context. Training time was reduced from weeks to days for comparable model quality.
+
+The transformer architecture also scales exceptionally well - larger models with more parameters and training data consistently improve performance, a scaling property that enabled the development of models with hundreds of billions of parameters.
